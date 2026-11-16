@@ -1,0 +1,161 @@
+{
+  "version": "multi-classifier-enhanced-nine-v1",
+  "method_order": [
+    "LogisticRegression",
+    "RBF_SVM",
+    "MLP",
+    "KNN",
+    "RandomForest",
+    "LightGBM"
+  ],
+  "grids": {
+    "LogisticRegression": {
+      "prep": [
+        "passthrough",
+        "StandardScaler"
+      ],
+      "clf__C": [
+        0.01,
+        0.1,
+        1,
+        10
+      ]
+    },
+    "RBF_SVM": {
+      "prep": [
+        "passthrough",
+        "StandardScaler"
+      ],
+      "clf__C": [
+        0.1,
+        1,
+        10
+      ],
+      "clf__gamma": [
+        "scale",
+        0.01
+      ]
+    },
+    "MLP": {
+      "prep": [
+        "StandardScaler"
+      ],
+      "clf__hidden_layer_sizes": [
+        [
+          128
+        ],
+        [
+          256
+        ]
+      ],
+      "clf__alpha": [
+        0.001,
+        0.1
+      ]
+    },
+    "KNN": {
+      "prep": [
+        "passthrough",
+        "StandardScaler"
+      ],
+      "clf__n_neighbors": [
+        3,
+        5,
+        11
+      ],
+      "clf__weights": [
+        "uniform",
+        "distance"
+      ]
+    },
+    "RandomForest": {
+      "prep": [
+        "passthrough"
+      ],
+      "clf__max_features": [
+        "sqrt",
+        0.3
+      ],
+      "clf__min_samples_leaf": [
+        1,
+        3
+      ]
+    },
+    "LightGBM": {
+      "prep": [
+        "passthrough"
+      ],
+      "clf__num_leaves": [
+        15,
+        31
+      ],
+      "clf__learning_rate": [
+        0.05,
+        0.1
+      ]
+    }
+  },
+  "source_files": {
+    "BERT/Raw_XML": "/content/drive/MyDrive/BERT_Ablation_Enhanced_Three/Raw_XML/BERT_Raw_XML_Embeddings.npz",
+    "BERT/Template_1_Enhanced": "/content/drive/MyDrive/BERT_Ablation_Enhanced_Three/Template_1_Enhanced/BERT_Template_1_Enhanced_Embeddings.npz",
+    "BERT/Template_2_Enhanced": "/content/drive/MyDrive/BERT_Ablation_Enhanced_Three/Template_2_Enhanced/BERT_Template_2_Enhanced_Embeddings.npz",
+    "SBERT/Raw_XML": "/content/drive/MyDrive/SBERT_Ablation_Enhanced_2317/Raw_XML/SBERT_Raw_XML_Embeddings.npz",
+    "SBERT/Template_1_Enhanced": "/content/drive/MyDrive/SBERT_Ablation_Enhanced_2317/Template_1_Enhanced/SBERT_Template_1_Enhanced_Embeddings.npz",
+    "SBERT/Template_2_Enhanced": "/content/drive/MyDrive/SBERT_Ablation_Enhanced_2317/Template_2_Enhanced/SBERT_Template_2_Enhanced_Embeddings.npz",
+    "Qwen3/Raw_XML": "/content/drive/MyDrive/Qwen3_Ablation_Enhanced_2317_BF16/Raw_XML/Qwen3_Raw_XML_Embeddings.npz",
+    "Qwen3/Template_1_Enhanced": "/content/drive/MyDrive/Qwen3_Ablation_Enhanced_2317_BF16/Template_1_Enhanced/Qwen3_Template_1_Enhanced_Embeddings.npz",
+    "Qwen3/Template_2_Enhanced": "/content/drive/MyDrive/Qwen3_Ablation_Enhanced_2317_BF16/Template_2_Enhanced/Qwen3_Template_2_Enhanced_Embeddings.npz"
+  },
+  "source_stat": {
+    "BERT/Raw_XML": {
+      "size": 6398694,
+      "mtime_ns": 1793726415000000000
+    },
+    "BERT/Template_1_Enhanced": {
+      "size": 6408917,
+      "mtime_ns": 1793728519000000000
+    },
+    "BERT/Template_2_Enhanced": {
+      "size": 6410160,
+      "mtime_ns": 1793729754000000000
+    },
+    "SBERT/Raw_XML": {
+      "size": 3133119,
+      "mtime_ns": 1793730787000000000
+    },
+    "SBERT/Template_1_Enhanced": {
+      "size": 3133524,
+      "mtime_ns": 1793731277000000000
+    },
+    "SBERT/Template_2_Enhanced": {
+      "size": 3132931,
+      "mtime_ns": 1793731616000000000
+    },
+    "Qwen3/Raw_XML": {
+      "size": 38204481,
+      "mtime_ns": 1793892952000000000
+    },
+    "Qwen3/Template_1_Enhanced": {
+      "size": 38204529,
+      "mtime_ns": 1793942157000000000
+    },
+    "Qwen3/Template_2_Enhanced": {
+      "size": 38204529,
+      "mtime_ns": 1793990011000000000
+    }
+  },
+  "ids_hash": "ffa3054bd60f78d6008e38620dca9b405a4a4f25c75af5cee27e1fc468c0bdbb",
+  "labels_hash": "049a4d96d1767412fc3cc58ee7adcde73fd9bfdbf69c919238ed0657f2e21516",
+  "splits_hash": "0e3d434a15ea3d3998566022fc992d50253f1773375b6e2b3684482c43ad26b4",
+  "cv": {
+    "folds": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "scoring": "f1_macro"
+  },
+  "versions": {
+    "sklearn": "1.6.1",
+    "numpy": "2.4.6"
+  },
+  "linear_results_source": "/content/drive/MyDrive/Embedding_Ablation_Classification/LinearSVM_Enhanced_9_BF16_Qwen3_v2"
+}
